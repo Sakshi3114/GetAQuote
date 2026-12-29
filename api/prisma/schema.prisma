@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Request {
+  id        Int      @id @default(autoincrement())
+  title     String   @db.VarChar(80)
+  category  String
+  budgetAed Int      @map("budget_aed")
+  city      String
+  createdAt DateTime @default(now()) @map("created_at")
+  quotes    Quote[]
+
+  @@index([category, createdAt])
+  @@map("requests")
+}
+
+model Quote {
+  id           Int      @id @default(autoincrement())
+  requestId    Int      @map("request_id")
+  providerName String   @map("provider_name")
+  priceAed     Int      @map("price_aed")
+  createdAt    DateTime @default(now()) @map("created_at")
+  request      Request  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@index([requestId])
+  @@map("quotes")
+}
