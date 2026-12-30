@@ -24,7 +24,15 @@ export const CITIES = [
 
 export const MAX_BUDGET_AED = 1_000_000;
 
-export const categorySchema = z.enum(CATEGORIES, { error: "Choose a category from the list." });
+export const categorySchema = z.enum(CATEGORIES, {
+  error: "Choose a category from the list.",
+});
+
+export const requestIdSchema = z.coerce
+  .number({ error: "Request ID must be a number." })
+  .int("Request ID must be a whole number.")
+  .min(1, "Request ID must be at least 1.")
+  .max(2_147_483_647, "Request ID is too large.");
 
 export const newRequestSchema = z.object({
   title: z
@@ -37,7 +45,9 @@ export const newRequestSchema = z.object({
   budgetAed: z
     .number({
       error: (issue) =>
-        issue.input === undefined ? "Enter your budget in AED." : "Budget must be a number.",
+        issue.input === undefined
+          ? "Enter your budget in AED."
+          : "Budget must be a number.",
     })
     .min(1, "Budget must be at least AED 1.")
     .max(MAX_BUDGET_AED, "Budget must be AED 1,000,000 or less.")
@@ -57,6 +67,13 @@ export type QuoteRequest = {
   city: string;
   createdAt: string;
   quoteCount: number;
+};
+
+export type Quote = {
+  id: number;
+  providerName: string;
+  priceAed: number;
+  createdAt: string;
 };
 
 /** Keeps the first message for each field, which is all the form has room to show. */

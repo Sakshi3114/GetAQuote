@@ -1,6 +1,14 @@
-import type { Category, FieldErrors, NewRequest, QuoteRequest } from "@quotes/shared";
+import type {
+  Category,
+  FieldErrors,
+  NewRequest,
+  QuoteRequest,
+  Quote,
+} from "@quotes/shared";
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/$/, "");
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"
+).replace(/\/$/, "");
 
 /** An error whose message is safe to show to the user. */
 export class ApiError extends Error {
@@ -18,13 +26,16 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
     response = await fetch(`${API_URL}${path}`, init);
   } catch (error) {
     if (init?.signal?.aborted) throw error;
-    throw new ApiError("We can't reach the server. Check your connection and try again.");
+    throw new ApiError(
+      "We can't reach the server. Check your connection and try again.",
+    );
   }
 
   const body = await response.json().catch(() => null);
   if (!response.ok || body === null) {
     throw new ApiError(
-      body?.error?.message ?? "Something went wrong on our side. Please try again.",
+      body?.error?.message ??
+        "Something went wrong on our side. Please try again.",
       body?.error?.fields,
     );
   }
@@ -42,4 +53,8 @@ export function createRequest(request: NewRequest) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(request),
   });
+}
+
+export function listQuotes(requestId: number, signal: AbortSignal) {
+  return call<Quote[]>(`/api/requests/${requestId}/quotes`, { signal });
 }
