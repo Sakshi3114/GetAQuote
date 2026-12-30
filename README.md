@@ -43,6 +43,8 @@ GitHub Actions runs the type check, tests and build on every push.
 | `GET`  | `/api/requests?category=Plumbing` | The same, for one category                      |
 | `POST` | `/api/requests`                   | Adds a request and returns it with status `201` |
 
+| `GET` | /api/requests/:id/quotes | Displays all quotes for a given request |
+
 ```json
 {
   "title": "Fix a leaking kitchen sink",
