@@ -37,20 +37,30 @@ GitHub Actions runs the type check, tests and build on every push.
 
 ## API
 
-| Method | Address | Result |
-| --- | --- | --- |
-| `GET` | `/api/requests` | The newest 100 requests, each with `quoteCount` |
-| `GET` | `/api/requests?category=Plumbing` | The same, for one category |
-| `POST` | `/api/requests` | Adds a request and returns it with status `201` |
+| Method | Address                           | Result                                          |
+| ------ | --------------------------------- | ----------------------------------------------- |
+| `GET`  | `/api/requests`                   | The newest 100 requests, each with `quoteCount` |
+| `GET`  | `/api/requests?category=Plumbing` | The same, for one category                      |
+| `POST` | `/api/requests`                   | Adds a request and returns it with status `201` |
 
 ```json
-{ "title": "Fix a leaking kitchen sink", "category": "Plumbing", "budgetAed": 250, "city": "Dubai" }
+{
+  "title": "Fix a leaking kitchen sink",
+  "category": "Plumbing",
+  "budgetAed": 250,
+  "city": "Dubai"
+}
 ```
 
 All errors have the same shape. `fields` holds one message for each wrong field:
 
 ```json
-{ "error": { "message": "Please fix the highlighted fields.", "fields": { "city": "Choose a city from the list." } } }
+{
+  "error": {
+    "message": "Please fix the highlighted fields.",
+    "fields": { "city": "Choose a city from the list." }
+  }
+}
 ```
 
 ## How it is organised
@@ -81,6 +91,16 @@ The brief asks for quote counts only, so quotes come from the sample data and th
 
 On Render's free plan the API sleeps when idle, so the first load can take about a minute.
 
-## Use of AI
+## AI Assistance
 
-I used Claude Code (Anthropic) for this task. It wrote most of the code, tests and documentation from the brief, and ran the checks.
+I used AI-assisted development tools (Claude) during the implementation of this project to accelerate development, generate code, explore implementation approaches, and assist with debugging.
+
+The AI assistance primarily covered:
+
+- Project structure and component implementation.
+- REST API development and Prisma ORM integration.
+- Input validation and error-handling approaches.
+- Responsive UI implementation.
+- Automated test implementation and code quality improvements.
+
+AI was used as a development aid to streamline the implementation process and meet the assignment requirements within the given timeframe.
