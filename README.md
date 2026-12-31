@@ -1,6 +1,8 @@
 # Request a Quote
 
-A small app for posting home service jobs. Add a request, filter the list by category, and see how many quotes each request has received.
+A small app for posting home service jobs. Add a request, filter the list by category, and see how many quotes each request has received. Open a request's quotes to compare each price with the budget.
+
+**Live app:** https://quotes-web-jnzo.onrender.com (free hosting, so the first load can take a minute or two)
 
 ![The form next to the list of requests](docs/desktop.png)
 
@@ -42,8 +44,7 @@ GitHub Actions runs the type check, tests and build on every push.
 | `GET`  | `/api/requests`                   | The newest 100 requests, each with `quoteCount` |
 | `GET`  | `/api/requests?category=Plumbing` | The same, for one category                      |
 | `POST` | `/api/requests`                   | Adds a request and returns it with status `201` |
-
-| `GET` | /api/requests/:id/quotes | Displays all quotes for a given request |
+| `GET`  | `/api/requests/:id/quotes`        | The quotes for one request, lowest price first  |
 
 ```json
 {
@@ -83,15 +84,15 @@ web/      Next.js page and components
 
 ## Not included
 
-The brief asks for quote counts only, so quotes come from the sample data and there is no form for them. Before real use I would add sign-in, rate limiting, and paging beyond 100 requests.
+Quotes come from the sample data, and there is no form for adding them. Before real use I would add sign-in, rate limiting, and paging beyond 100 requests.
 
 ## Deploy
 
 1. **API and database, on Render:** New > Blueprint, then choose this repository. `render.yaml` sets up both. For `WEB_ORIGIN`, enter `http://localhost:3000` for now.
-2. **Web, on Vercel:** import the repository, set Root Directory to `web`, and set `NEXT_PUBLIC_API_URL` to the Render address.
-3. **Connect them:** on Render, change `WEB_ORIGIN` to the Vercel address.
+2. **Web, on Render:** New > Web Service, same repository. Leave Root Directory empty. Build with `npm ci && npm run build`, start with `npm start -w web`, and set `NEXT_PUBLIC_API_URL` to the API's address and `NODE_VERSION` to `24`.
+3. **Connect them:** on the API service, change `WEB_ORIGIN` to the web page's address.
 
-On Render's free plan the API sleeps when idle, so the first load can take about a minute.
+On Render's free plan both services sleep when idle, so the first load can take a minute or two.
 
 ## AI Assistance
 
